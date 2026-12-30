@@ -1,0 +1,35 @@
+media:
+  input: uploads
+  output: uploads
+content:
+  - name: posts
+    label: Записи
+    type: file
+    path: posts.json
+    list: true
+    fields:
+      - name: title
+        label: Заголовок
+        type: string
+        required: true
+      - name: section
+        label: Раздел
+        type: select
+        default: blog
+        required: true
+        options:
+          values:
+            - { value: blog, label: Блог }
+            - { value: music, label: Музыка }
+            - { value: writing, label: Проза }
+      - name: date
+        label: Дата
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: body
+        label: Текст и фотографии
+        type: rich-text
+        options:
+          format: html
